@@ -8,7 +8,7 @@
 # Un fournisseur de plus = une ligne ici et une entrée dans internal/dnsprov.
 FROM caddy:2.11.9-builder AS caddy
 RUN CGO_ENABLED=0 xcaddy build \
-    --with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.15.0 \
+    --with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.15.1 \
     --with github.com/caddy-dns/cloudflare@v0.2.4 \
     --with github.com/caddy-dns/ovh@v1.1.0 \
     --with github.com/caddy-dns/gandi@v1.2.1 \
