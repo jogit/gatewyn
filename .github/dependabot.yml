@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: gomod
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
     open-pull-requests-limit: 3
     # Indirect modules come from the Caddy types used by the tests only.
     allow:
@@ -16,12 +16,12 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
 
   - package-ecosystem: docker-compose
     directory: /deploy
     schedule:
-      interval: monthly
+      interval: weekly
     groups:
       crowdsec:
         patterns: ["crowdsecurity/*"]
@@ -32,4 +32,4 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
