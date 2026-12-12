@@ -6,7 +6,7 @@ Interface web simple pour publier des services en HTTPS, par-dessus Caddy.
 
 Site et vidéo de démonstration : <https://jogit.github.io/gatewyn/fr.html>
 
-État : publiée et utilisée. L'image est publiée sur GitHub Container Registry (`ghcr.io/jogit/gatewyn`) et Docker Hub (`gatewyn/gatewyn`), une étiquette par version, jamais `latest`. Les règles de travail sont dans [AGENTS.md](AGENTS.md) (en anglais), les décisions et leurs raisons dans [docs/architecture.md](docs/architecture.md) (en anglais).
+État : publiée et utilisée. L'image est publiée sur GitHub Container Registry (`ghcr.io/jogit/gatewyn`) et Docker Hub (`gatewyn/gatewyn`), une étiquette par version, plus `latest` (la dernière version). Les règles de travail sont dans [AGENTS.md](AGENTS.md) (en anglais), les décisions et leurs raisons dans [docs/architecture.md](docs/architecture.md) (en anglais).
 
 ## Idée
 
@@ -24,6 +24,13 @@ Objectif de simplicité : une personne qui n'a jamais utilisé de reverse proxy 
 - **Interface en français et en anglais** : la langue suit le navigateur, ou se choisit dans Réglages.
 - **Sécurité de l'interface** : compte administrateur créé à la première visite (pas d'identifiant par défaut), limitation des essais, journal d'audit. Gardez l'interface sur un réseau privé : n'exposez jamais son port sur Internet.
 - **Installation** : une image Docker (Gatewyn et Caddy), SQLite, aucune autre dépendance. Gatewyn n'accède pas à Docker.
+
+## Avant de commencer
+
+Gatewyn s'occupe de Caddy et des certificats, mais deux choses se font en dehors, chez l'hébergeur de votre nom de domaine et sur votre box :
+
+- **DNS** : pour chaque nom à publier, créez un enregistrement `A` (et `AAAA` en IPv6) qui pointe vers votre adresse IP publique. Gatewyn le vérifie avant de publier et vous dit quand le domaine ne pointe pas vers votre IP.
+- **Ports** : redirigez les ports 80 et 443 (TCP, et 443 UDP pour HTTP/3) de votre box vers la machine qui fait tourner Gatewyn. Ne redirigez jamais le port 8088. Sans adresse IP publique à vous (certaines connexions mobiles ou partagées), rien ne peut être publié ainsi. Si vous ne pouvez pas ouvrir le port 80, ou voulez un certificat pour tout un domaine, ajoutez un compte DNS dans la page Certificats (défi DNS) ; le port 443 doit rester accessible.
 
 ## Essayer
 
@@ -43,7 +50,7 @@ L'interface explique chaque étape (pages Protection et Statistiques). Avec le p
 
 ## Mise à jour
 
-Gatewyn ne se met jamais à jour seul et ne cherche pas de nouvelle version. Pour mettre à jour, changez l'étiquette de l'image dans votre compose (voir les [versions publiées](https://github.com/jogit/gatewyn/releases)) et redéployez. Vos données restent dans les volumes, et la base est copiée avant chaque migration. Pour revenir en arrière, redéployez l'étiquette précédente. Les Réglages gardent une copie de sauvegarde par jour (à l'heure choisie, heure du serveur : réglez `TZ` dans le compose ; 7 jours par défaut, sur le même disque) et proposent de la télécharger (base et clé de chiffrement, à garder en lieu privé) ou de restaurer. Sauvegardez le volume de données ailleurs avec votre propre outil.
+Gatewyn ne se met jamais à jour seul et ne cherche pas de nouvelle version. Pour mettre à jour, changez l'étiquette de l'image dans votre compose (voir les [versions publiées](https://github.com/jogit/gatewyn/releases)) et redéployez. L'image existe aussi en `latest` : elle suit les versions publiées, mais une version fixe permet de revenir en arrière. Vos données restent dans les volumes, et la base est copiée avant chaque migration. Pour revenir en arrière, redéployez l'étiquette précédente. Les Réglages gardent une copie de sauvegarde par jour (à l'heure choisie, heure du serveur : réglez `TZ` dans le compose ; 7 jours par défaut, sur le même disque) et proposent de la télécharger (base et clé de chiffrement, à garder en lieu privé) ou de restaurer. Sauvegardez le volume de données ailleurs avec votre propre outil.
 
 ## Développer
 

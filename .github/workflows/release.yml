@@ -38,6 +38,8 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository }}:${{ env.VERSION }}
             ${{ vars.DOCKERHUB_USERNAME }}/gatewyn:${{ env.VERSION }}
+            ghcr.io/${{ github.repository }}:latest
+            ${{ vars.DOCKERHUB_USERNAME }}/gatewyn:latest
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.version=${{ env.VERSION }}

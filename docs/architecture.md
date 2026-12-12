@@ -31,7 +31,7 @@ What exists, and why. Outdated decisions are replaced, not kept as history.
 
 ## Updates
 
-- Companion applications: exact versions pinned in the compose file, never `latest`; updated by the user.
+- Companion applications: exact versions pinned in the compose file; updated by the user. Gatewyn's own image is also published as `latest` (the most recent release); the compose file pins a version so that a rollback is a one-line change.
 - No Versions page: Gatewyn does not look for new versions and calls no outside service on its own.
 - Caddy upgrades are manual (see [AGENTS.md](../AGENTS.md)).
 - Container health: the image carries a `HEALTHCHECK` (`gatewyn healthcheck`, which reads `/healthz`: database and Caddy's admin API answer), so a stack manager shows the real state.

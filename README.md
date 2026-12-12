@@ -6,7 +6,7 @@ A simple web interface to publish services over HTTPS, on top of Caddy.
 
 Website and demo video: <https://jogit.github.io/gatewyn/>
 
-Status: released and in use. The image is published on GitHub Container Registry (`ghcr.io/jogit/gatewyn`) and Docker Hub (`gatewyn/gatewyn`), one tag per release, never `latest`. Working rules are in [AGENTS.md](AGENTS.md) and design decisions with their reasons in [docs/architecture.md](docs/architecture.md).
+Status: released and in use. The image is published on GitHub Container Registry (`ghcr.io/jogit/gatewyn`) and Docker Hub (`gatewyn/gatewyn`), one tag per release, plus `latest` (the most recent release). Working rules are in [AGENTS.md](AGENTS.md) and design decisions with their reasons in [docs/architecture.md](docs/architecture.md).
 
 ## Idea
 
@@ -24,6 +24,13 @@ Simplicity goal: someone who has never used a reverse proxy publishes a service 
 - **English and French interface**: the language follows the browser, or is chosen in Settings.
 - **Interface security**: administrator account created on the first visit (no default credentials), login rate limiting, audit log. Keep the interface on a private network: never expose its port to the Internet.
 - **Installation**: one Docker image (Gatewyn and Caddy), SQLite, no other dependency. Gatewyn does not access Docker.
+
+## Before you start
+
+Gatewyn handles Caddy and the certificates, but two things happen outside it, at your domain name host and on your internet box (router):
+
+- **DNS**: for each name you want to publish, create an `A` record (and `AAAA` for IPv6) pointing to your public IP address. Gatewyn checks it before publishing and tells you when the domain does not point to your IP.
+- **Ports**: forward ports 80 and 443 (TCP, and 443 UDP for HTTP/3) from your box to the machine that runs Gatewyn. Never forward port 8088. Without a public IP address of your own (some mobile or shared connections), nothing can be published this way. If you cannot open port 80, or want a certificate for a whole domain, add a DNS account on the Certificates page (the DNS challenge); port 443 must still be reachable.
 
 ## Try it
 
@@ -43,7 +50,7 @@ The interface explains each step (Protection and Statistics pages). With the `cr
 
 ## Update
 
-Gatewyn never updates itself and does not look for new versions. To update, change the image tag in your compose file (see the [releases](https://github.com/jogit/gatewyn/releases)) and redeploy. Your data stays in the volumes, and the database is copied before each migration. To roll back, redeploy the previous tag. Settings keeps a daily backup copy (at the hour you choose, server time: set `TZ` in the compose file; 7 days by default, on the same disk) and offers a download (database and encryption key, keep it private) and a restore. Back the data volume up elsewhere with your own tool.
+Gatewyn never updates itself and does not look for new versions. To update, change the image tag in your compose file (see the [releases](https://github.com/jogit/gatewyn/releases)) and redeploy. The image is also published as `latest`: you can use it to follow the releases, but a pinned version lets you roll back. Your data stays in the volumes, and the database is copied before each migration. To roll back, redeploy the previous tag. Settings keeps a daily backup copy (at the hour you choose, server time: set `TZ` in the compose file; 7 days by default, on the same disk) and offers a download (database and encryption key, keep it private) and a restore. Back the data volume up elsewhere with your own tool.
 
 ## Develop
 

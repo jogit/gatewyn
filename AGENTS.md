@@ -27,7 +27,7 @@ A simple web interface to publish services over HTTPS, driving Caddy. Everything
 
 ## Versions and updates
 
-- Compose images use exact versions, never `latest`.
+- Compose images use exact versions. Gatewyn's own image is also published as `latest` (the most recent release), for people who follow releases; the compose file and the companion applications stay pinned.
 - No automatic update. Companion applications are updated by the user.
 - No Versions page and no outside call to look for new versions: Gatewyn calls no outside service on its own. Updates are decided by the user, from the project's releases and the compose file.
 - Caddy upgrades are manual: validate the existing configuration with the new version before switching, and keep the old image for rollback.
