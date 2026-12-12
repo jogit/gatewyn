@@ -7,7 +7,7 @@
 # image crowdsecurity/crowdsec (version épinglée ci-dessous), Go dans le PATH.
 set -eu
 
-CROWDSEC_IMAGE=crowdsecurity/crowdsec:v1.8.2
+CROWDSEC_IMAGE=crowdsecurity/crowdsec:v1.8.3
 NET=gw-cs-test
 TMP=$(mktemp -d)
 trap 'docker rm -f gw-cs-caddy gw-crowdsec gw-cs-up >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; rm -rf "$TMP"' EXIT

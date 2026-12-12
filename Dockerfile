@@ -10,7 +10,7 @@ FROM caddy:2.11.9-builder AS caddy
 RUN CGO_ENABLED=0 xcaddy build \
     --with github.com/hslatman/caddy-crowdsec-bouncer/http@v0.15.1 \
     --with github.com/caddy-dns/cloudflare@v0.2.4 \
-    --with github.com/caddy-dns/ovh@v1.1.0 \
+    --with github.com/caddy-dns/ovh@v1.1.1 \
     --with github.com/caddy-dns/gandi@v1.2.1 \
     --with github.com/caddy-dns/route53@v1.6.3 \
     --with github.com/caddy-dns/digitalocean@v0.0.0-20250606074528-04bde2867106 \
