@@ -3,3 +3,6 @@ contact_links:
   - name: Security vulnerability
     url: https://github.com/jogit/gatewyn/security/policy
     about: Please report vulnerabilities privately, following SECURITY.md.
+  - name: Question or discussion
+    url: https://github.com/jogit/gatewyn/discussions
+    about: Ask a question or talk about an idea before opening an issue.
