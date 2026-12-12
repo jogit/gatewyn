@@ -103,10 +103,18 @@ func Stage(r io.Reader, dbPath string) error {
 		if err != nil {
 			return invalid("Ce fichier n'est pas une sauvegarde de Gatewyn.")
 		}
-		if hdr.Name != dbName && hdr.Name != keyName {
-			continue // les autres entrées sont ignorées : rien d'autre n'est jamais écrit
+		// Le nom écrit sur le disque est toujours une de nos constantes, jamais le nom de l'archive :
+		// aucun chemin venu de l'archive ne peut sortir du dossier. Les autres entrées sont ignorées.
+		var name string
+		switch hdr.Name {
+		case dbName:
+			name = dbName
+		case keyName:
+			name = keyName
+		default:
+			continue
 		}
-		if err := extract(filepath.Join(tmp, hdr.Name), tr); err != nil {
+		if err := extract(filepath.Join(tmp, name), tr); err != nil {
 			return err
 		}
 	}
