@@ -19,7 +19,7 @@ RUN CGO_ENABLED=0 xcaddy build \
     --with github.com/caddy-dns/ionos@v1.3.0
 
 # Gatewyn : un binaire statique (interface intégrée), sans CGO.
-FROM golang:1.27.4 AS build
+FROM golang:1.27.5 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
