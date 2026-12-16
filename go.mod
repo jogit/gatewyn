@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/caddyserver/caddy/v2 v2.11.9
 	golang.org/x/crypto v0.61.0
-	golang.org/x/net v0.64.0
+	golang.org/x/net v0.65.0
 	modernc.org/sqlite v1.64.0
 )
 
