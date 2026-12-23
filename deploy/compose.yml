@@ -81,7 +81,7 @@ services:
 
   crowdsec-web-ui:
     profiles: ["crowdsec"]
-    image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.5
+    image: ghcr.io/theduffman85/crowdsec-web-ui:2026.12.11
     restart: unless-stopped
     depends_on:
       crowdsec:
